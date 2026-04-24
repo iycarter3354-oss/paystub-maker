@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>かんたん給与明細メーカー | 無料で給与明細をすぐ作成・印刷</title>
+  <meta name="description" content="中小企業・個人事業主向けの無料給与明細メーカー。入力するだけで給与明細が完成。PDF保存もかんたん。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>💴 かんたん給与明細メーカー</h1>
+    <p>中小企業・個人事業主向け｜無料・登録不要</p>
+  </header>
+
+  <div class="ad-placeholder">＜広告スペース：Google AdSense コードをここに貼り付け＞</div>
+
+  <main class="container">
+    <div class="layout">
+
+      <section class="form-panel">
+        <h2>① 情報を入力</h2>
+
+        <fieldset>
+          <legend>会社情報</legend>
+          <label>会社名
+            <input id="companyName" type="text" placeholder="株式会社〇〇" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>従業員情報</legend>
+          <label>氏名
+            <input id="employeeName" type="text" placeholder="山田 太郎" />
+          </label>
+          <label>支給年月
+            <input id="payMonth" type="month" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>支給項目（円）</legend>
+          <label>基本給
+            <input id="baseSalary" type="number" min="0" value="0" />
+          </label>
+          <label>残業手当
+            <input id="overtime" type="number" min="0" value="0" />
+          </label>
+          <label>通勤手当
+            <input id="commute" type="number" min="0" value="0" />
+          </label>
+          <label>その他手当
+            <input id="otherAllowance" type="number" min="0" value="0" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>控除項目（円）</legend>
+          <label>健康保険料
+            <input id="healthIns" type="number" min="0" value="0" />
+          </label>
+          <label>厚生年金
+            <input id="pension" type="number" min="0" value="0" />
+          </label>
+          <label>雇用保険料
+            <input id="employmentIns" type="number" min="0" value="0" />
+          </label>
+          <label>所得税
+            <input id="incomeTax" type="number" min="0" value="0" />
+          </label>
+          <label>住民税
+            <input id="residentTax" type="number" min="0" value="0" />
+          </label>
+          <label>その他控除
+            <input id="otherDeduction" type="number" min="0" value="0" />
+          </label>
+        </fieldset>
+
+        <button type="button" id="printBtn" class="btn-primary">🖨️ 印刷 / PDF保存</button>
+      </section>
+
+      <section class="preview-panel">
+        <h2 class="no-print">② プレビュー（リアルタイム更新）</h2>
+
+        <div class="invoice paystub" id="invoicePreview">
+          <div class="invoice-header">
+            <h2>給 与 明 細</h2>
+            <div>
+              <p id="p-companyName" style="font-weight:bold;font-size:1rem;">—</p>
+              <p id="p-payMonth" style="color:#718096;font-size:0.88rem;">—</p>
+            </div>
+          </div>
+
+          <div class="paystub-employee">
+            <span>氏名</span>
+            <span id="p-employeeName" style="font-size:1.2rem;font-weight:bold;">—</span>
+            <span>殿</span>
+          </div>
+
+          <div class="paystub-grid">
+            <div class="paystub-section">
+              <h3>支給</h3>
+              <table class="paystub-table">
+                <tr><td>基本給</td><td id="p-baseSalary" class="amount-cell">¥0</td></tr>
+                <tr><td>残業手当</td><td id="p-overtime" class="amount-cell">¥0</td></tr>
+                <tr><td>通勤手当</td><td id="p-commute" class="amount-cell">¥0</td></tr>
+                <tr><td>その他手当</td><td id="p-otherAllowance" class="amount-cell">¥0</td></tr>
+                <tr class="subtotal-tr"><td>支給合計</td><td id="p-grossTotal" class="amount-cell">¥0</td></tr>
+              </table>
+            </div>
+            <div class="paystub-section">
+              <h3>控除</h3>
+              <table class="paystub-table">
+                <tr><td>健康保険料</td><td id="p-healthIns" class="amount-cell">¥0</td></tr>
+                <tr><td>厚生年金</td><td id="p-pension" class="amount-cell">¥0</td></tr>
+                <tr><td>雇用保険料</td><td id="p-employmentIns" class="amount-cell">¥0</td></tr>
+                <tr><td>所得税</td><td id="p-incomeTax" class="amount-cell">¥0</td></tr>
+                <tr><td>住民税</td><td id="p-residentTax" class="amount-cell">¥0</td></tr>
+                <tr><td>その他控除</td><td id="p-otherDeduction" class="amount-cell">¥0</td></tr>
+                <tr class="subtotal-tr"><td>控除合計</td><td id="p-deductTotal" class="amount-cell">¥0</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <div class="total-box" style="margin-top:16px;">
+            <span>差引支給額（手取り）</span>
+            <span id="p-netTotal" class="grand-total">¥0</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="affiliate-section no-print">
+      <h3>💡 給与計算・労務管理をもっとかんたんに</h3>
+      <div class="affiliate-cards">
+        <div class="affiliate-card">
+          <strong>freee 人事労務</strong>
+          <p>給与計算・社会保険の手続きを自動化。ミスゼロの給与管理。</p>
+          <a href="#" class="btn-affiliate">無料で試す →</a>
+        </div>
+        <div class="affiliate-card">
+          <strong>マネーフォワード クラウド給与</strong>
+          <p>給与明細を自動作成。社会保険料も自動計算。</p>
+          <a href="https://px.a8.net/svt/ejp?a8mat=4B1THS+8XI3G2+4JGQ+BWVTE" rel="nofollow" class="btn-affiliate">無料で試す →</a>
+          <img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4B1THS+8XI3G2+4JGQ+BWVTE" alt="" />
+        </div>
+      </div>
+    </aside>
+
+    <aside class="upsell-section no-print">
+      <h3>🚀 もっと便利に使いたい方へ（プロ版・近日公開）</h3>
+      <ul>
+        <li>✅ 複数従業員の一括作成</li>
+        <li>✅ テンプレートを保存・再利用</li>
+        <li>✅ 過去の明細を一覧管理</li>
+      </ul>
+      <div class="email-capture">
+        <input type="email" id="proEmail" placeholder="メールアドレスを入力" />
+        <button type="button" id="proSignupBtn" class="btn-primary">プロ版の案内を受け取る</button>
+      </div>
+      <p id="signupMessage" class="signup-message"></p>
+    </aside>
+  </main>
+
+  <footer class="site-footer no-print">
+    <p>© 2026 かんたん給与明細メーカー | 無料ツール</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
